@@ -1,0 +1,78 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    /* Custom styles for the product cards to enhance the luxurious feel */
+    .product-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        height: 100%;
+    }
+    .product-card {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        border: none; /* Removes default card border for a cleaner look */
+    }
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+    }
+    .product-card-img-container {
+        overflow: hidden; /* This is crucial for the zoom effect */
+        border-top-left-radius: var(--bs-card-inner-border-radius);
+        border-top-right-radius: var(--bs-card-inner-border-radius);
+    }
+    .product-card .card-img-top {
+        transition: transform 0.4s ease-in-out;
+    }
+    .product-card:hover .card-img-top {
+        transform: scale(1.1);
+    }
+    .card-title {
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+    .card-text {
+        color: #495057;
+        font-weight: 500;
+    }
+</style>
+
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-light">Curated Pre-Owned Goods</h1>
+    <p class="lead text-muted">Discover unique pieces with a story to tell.</p>
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for product in products %}
+    <div class="col">
+        <a href="{% url 'product_detail' product.id %}" class="product-card-link">
+            <div class="card h-100 shadow-sm product-card">
+                <div class="product-card-img-container">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/400x300.png?text=No+Image" class="card-img-top" alt="No image available">
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text fs-5">${{ product.price }}</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="card text-center p-5 bg-light border-0">
+            <div class="card-body">
+                <h3 class="card-title text-muted">The Collection is Empty</h3>
+                <p class="card-text">No items have been listed yet. Be the first to add something special or check back soon!</p>
+                <a href="{% url 'product_create' %}" class="btn btn-gold mt-3">List an Item</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

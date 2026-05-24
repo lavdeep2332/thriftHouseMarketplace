@@ -1,0 +1,64 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-dark text-white text-center py-3 rounded-top-3">
+                    <h4 class="mb-0 fw-bold">List Your Item</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold" style="background-color: #4A2E64; border-color: #4A2E64;">
+                                Save Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling for form fields rendered by {{ form.as_p }} */
+    .card-body p label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: block;
+        color: #333; /* Dark text for luxury feel */
+    }
+
+    .card-body p input[type="text"],
+    .card-body p input[type="number"],
+    .card-body p textarea,
+    .card-body p select,
+    .card-body p input[type="file"] {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+        border: 1px solid #ddd; /* Light border */
+        border-radius: 0.5rem;
+        box-shadow: none; /* Remove default focus glow */
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-body p input:focus,
+    .card-body p textarea:focus,
+    .card-body p select:focus {
+        border-color: #4A2E64; /* Accent color on focus */
+        box-shadow: 0 0 0 0.2rem rgba(74, 46, 100, 0.25);
+        outline: none;
+    }
+
+    .card {
+        border-radius: 1rem !important; /* Softer rounded corners */
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    .product-image {
+        max-height: 550px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 0.5rem;
+    }
+    .text-gold {
+        color: #D4AF37; /* Matching the gold/amber accent from base.html */
+        font-weight: 300;
+    }
+    .details-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    .action-buttons {
+        margin-top: auto; /* Pushes the buttons to the bottom of the flex container */
+    }
+</style>
+
+<div class="container my-5">
+    <div class="row g-5">
+        <div class="col-lg-7">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image shadow">
+            {% else %}
+            <img src="https://via.placeholder.com/800x700.png?text=Image+Not+Available" alt="No image available" class="product-image shadow-sm bg-light">
+            {% endif %}
+        </div>
+
+        <div class="col-lg-5">
+            <div class="details-container">
+                <div>
+                    <h1 class="display-4 fw-normal">{{ product.name }}</h1>
+                    <p class="h1 my-4 text-gold">${{ product.price }}</p>
+                    <p class="lead text-muted">{{ product.description }}</p>
+                    <hr class="my-4">
+                    <p><strong>Sold by:</strong> {{ product.seller.username }}</p>
+                    <p><strong>Category:</strong> {{ product.category.name }}</p>
+                </div>
+                
+                <div class="action-buttons pt-4">
+                    {% if user.is_authenticated %}
+                        {% if product.seller == user %}
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'product_update' product.id %}" class="btn btn-warning btn-lg">Edit Listing</a>
+                                <a href="{% url 'product_delete' product.id %}" class="btn btn-outline-danger btn-lg">Delete Listing</a>
+                            </div>
+                        {% elif product.is_sold %}
+                            <button class="btn btn-secondary btn-lg w-100" disabled>Sold Out</button>
+                        {% else %}
+                             <a href="#" class="btn btn-gold btn-lg w-100">Buy Now</a>
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-info text-center" role="alert">
+                            Please <a href="{% url 'login' %}" class="alert-link">login</a> to purchase.
+                        </div>
+    
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
